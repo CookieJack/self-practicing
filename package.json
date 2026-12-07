@@ -1,0 +1,27 @@
+{
+  "name": "typequest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=22.12.0",
+    "pnpm": ">=12.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c yellow,cyan \"pnpm -F @typequest/api dev\" \"pnpm -F @typequest/web dev\"",
+    "dev:api": "pnpm -F @typequest/api dev",
+    "dev:web": "pnpm -F @typequest/web dev",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:setup": "pnpm db:up && pnpm -F @typequest/api db:generate && pnpm -F @typequest/api db:migrate && pnpm -F @typequest/api db:seed",
+    "db:reset": "docker compose down -v && pnpm db:setup",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -F @typequest/web test",
+    "build": "pnpm -F @typequest/web build"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "typescript": "^7.0.2"
+  }
+}

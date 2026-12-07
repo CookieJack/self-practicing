@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: typequest-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: typequest
+      POSTGRES_PASSWORD: typequest
+      POSTGRES_DB: typequest
+    ports:
+      # Host 5433 avoids colliding with a local PostgreSQL on 5432.
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U typequest -d typequest"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:

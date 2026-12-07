@@ -1,0 +1,353 @@
+import type { Theme } from "@typequest/shared";
+import { advancedCoursePacks } from "./advanced-packs";
+import { newConceptPack } from "./new-concept-pack";
+
+export interface SeedSentence {
+  id: string;
+  chinese: string;
+  english: string;
+}
+
+export interface SeedLevel {
+  id: string;
+  title: string;
+  difficulty: string;
+  sentences: SeedSentence[];
+}
+
+export interface SeedCoursePack {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  difficulty: string;
+  theme: Theme;
+  emoji: string;
+  levels: SeedLevel[];
+}
+
+export const coursePacks: SeedCoursePack[] = [
+  {
+    id: "daily-basics",
+    title: "日常开口说",
+    subtitle: "打招呼、点餐、问路、购物、工作闲聊",
+    description:
+      "从第一次见面到工作闲聊，5 个高频生活场景，把每天都能用上的句子敲进肌肉记忆。",
+    difficulty: "入门",
+    theme: "orange",
+    emoji: "☕",
+    levels: [
+      {
+        id: "daily-basics-l1",
+        title: "初次见面",
+        difficulty: "入门",
+        sentences: [
+          { id: "daily-basics-l1-s1", chinese: "嗨，我是莉莉。很高兴认识你。", english: "Hi, I'm Lily. Nice to meet you." },
+          { id: "daily-basics-l1-s2", chinese: "你是做什么工作的？", english: "What do you do for a living?" },
+          { id: "daily-basics-l1-s3", chinese: "我上个月刚搬到这里。", english: "I just moved here last month." },
+          { id: "daily-basics-l1-s4", chinese: "你在这座城市住多久了？", english: "How long have you lived in this city?" },
+          { id: "daily-basics-l1-s5", chinese: "朋友们都叫我山姆。", english: "My friends call me Sam." },
+          { id: "daily-basics-l1-s6", chinese: "你常来这里吗？", english: "Do you come here often?" },
+          { id: "daily-basics-l1-s7", chinese: "终于见到你本人了，真好。", english: "It's great to finally meet you in person." },
+          { id: "daily-basics-l1-s8", chinese: "我们保持联系吧。", english: "Let's keep in touch." },
+          { id: "daily-basics-l1-s9", chinese: "你来自哪里？", english: "Where are you from?" },
+          { id: "daily-basics-l1-s10", chinese: "你在这里待多久了？", english: "How long have you been here?" },
+          { id: "daily-basics-l1-s11", chinese: "你觉得这座城市怎么样？", english: "What do you think of this city?" },
+          { id: "daily-basics-l1-s12", chinese: "和你聊天很愉快。", english: "It was nice talking to you." },
+        ],
+      },
+      {
+        id: "daily-basics-l2",
+        title: "咖啡与点餐",
+        difficulty: "入门",
+        sentences: [
+          { id: "daily-basics-l2-s1", chinese: "请给我一杯大杯冰拿铁。", english: "Could I get a large iced latte, please?" },
+          { id: "daily-basics-l2-s2", chinese: "你们有燕麦奶吗？", english: "Do you have any oat milk?" },
+          { id: "daily-basics-l2-s3", chinese: "我要鸡肉三明治，不要洋葱。", english: "I'd like the chicken sandwich without onions." },
+          { id: "daily-basics-l2-s4", chinese: "请给我们账单好吗？", english: "Can we have the bill, please?" },
+          { id: "daily-basics-l2-s5", chinese: "这汤有点太咸了。", english: "This soup is a little too salty." },
+          { id: "daily-basics-l2-s6", chinese: "早餐你推荐什么？", english: "What do you recommend for breakfast?" },
+          { id: "daily-basics-l2-s7", chinese: "我要和她一样的。", english: "I'll take the same thing as her." },
+          { id: "daily-basics-l2-s8", chinese: "可以做得不那么辣吗？", english: "Could you make it less spicy?" },
+          { id: "daily-basics-l2-s9", chinese: "可以少冰吗？", english: "Could I get it with less ice?" },
+          { id: "daily-basics-l2-s10", chinese: "这个可以打包吗？", english: "Can I have this to go?" },
+          { id: "daily-basics-l2-s11", chinese: "你推荐什么？", english: "What would you recommend?" },
+          { id: "daily-basics-l2-s12", chinese: "我们可以分开付吗？", english: "Could we pay separately?" },
+        ],
+      },
+      {
+        id: "daily-basics-l3",
+        title: "问路与出行",
+        difficulty: "初级",
+        sentences: [
+          { id: "daily-basics-l3-s1", chinese: "打扰一下，去车站怎么走？", english: "Excuse me, how do I get to the station?" },
+          { id: "daily-basics-l3-s2", chinese: "从这里走五分钟就到。", english: "It's only a five-minute walk from here." },
+          { id: "daily-basics-l3-s3", chinese: "在第二个红绿灯左转。", english: "Turn left at the second traffic light." },
+          { id: "daily-basics-l3-s4", chinese: "这个点坐地铁更快。", english: "The subway is faster at this hour." },
+          { id: "daily-basics-l3-s5", chinese: "我想我走错方向了。", english: "I think I'm going the wrong way." },
+          { id: "daily-basics-l3-s6", chinese: "去机场的票多少钱？", english: "How much is a ticket to the airport?" },
+          { id: "daily-basics-l3-s7", chinese: "这趟公交在博物馆附近停吗？", english: "Does this bus stop near the museum?" },
+          { id: "daily-basics-l3-s8", chinese: "你能在地图上指给我看吗？", english: "Could you show me on the map?" },
+          { id: "daily-basics-l3-s9", chinese: "哪条线去市中心？", english: "Which line goes downtown?" },
+          { id: "daily-basics-l3-s10", chinese: "打车要多久？", english: "How long does it take by taxi?" },
+          { id: "daily-basics-l3-s11", chinese: "离这里远吗？", english: "Is it far from here?" },
+          { id: "daily-basics-l3-s12", chinese: "我走的方向对吗？", english: "Am I going in the right direction?" },
+        ],
+      },
+      {
+        id: "daily-basics-l4",
+        title: "购物与退换",
+        difficulty: "初级",
+        sentences: [
+          { id: "daily-basics-l4-s1", chinese: "这件衬衫有小一号的吗？", english: "Do you have this shirt in a smaller size?" },
+          { id: "daily-basics-l4-s2", chinese: "我可以试穿吗？", english: "Can I try this on?" },
+          { id: "daily-basics-l4-s3", chinese: "合身是合身，但颜色太亮了。", english: "It fits well, but the color is too bright." },
+          { id: "daily-basics-l4-s4", chinese: "这件外套有折扣吗？", english: "Is there a discount on this jacket?" },
+          { id: "daily-basics-l4-s5", chinese: "我想退掉这双鞋。", english: "I'd like to return this pair of shoes." },
+          { id: "daily-basics-l4-s6", chinese: "我需要保留收据吗？", english: "Do I need to keep the receipt?" },
+          { id: "daily-basics-l4-s7", chinese: "可以把它包装成礼物吗？", english: "Could you wrap it as a gift?" },
+          { id: "daily-basics-l4-s8", chinese: "我再考虑一下，晚点回来。", english: "I'll think about it and come back later." },
+          { id: "daily-basics-l4-s9", chinese: "这个有别的颜色吗？", english: "Does this come in a different color?" },
+          { id: "daily-basics-l4-s10", chinese: "你们的退货政策是什么？", english: "What is your return policy?" },
+          { id: "daily-basics-l4-s11", chinese: "这个打折吗？", english: "Is this on sale?" },
+          { id: "daily-basics-l4-s12", chinese: "可以帮我包装成礼物吗？", english: "Could you gift-wrap it for me?" },
+        ],
+      },
+      {
+        id: "daily-basics-l5",
+        title: "工作闲聊",
+        difficulty: "进阶",
+        sentences: [
+          { id: "daily-basics-l5-s1", chinese: "周末过得怎么样？", english: "How was your weekend?" },
+          { id: "daily-basics-l5-s2", chinese: "我这周忙得不可开交。", english: "I'm swamped with work this week." },
+          { id: "daily-basics-l5-s3", chinese: "开完会一起去吃午饭吧。", english: "Let's grab lunch after the meeting." },
+          { id: "daily-basics-l5-s4", chinese: "你能再把文件发我一次吗？", english: "Could you send me the file again?" },
+          { id: "daily-basics-l5-s5", chinese: "我周五前回复你。", english: "I'll get back to you by Friday." },
+          { id: "daily-basics-l5-s6", chinese: "截止日期是下周三，对吧？", english: "The deadline is next Wednesday, right?" },
+          { id: "daily-basics-l5-s7", chinese: "我真需要来杯咖啡。", english: "I really need a cup of coffee." },
+          { id: "daily-basics-l5-s8", chinese: "今天的演示做得很棒。", english: "Great job on the presentation today." },
+          { id: "daily-basics-l5-s9", chinese: "我们可以把会议改到周五吗？", english: "Can we move the meeting to Friday?" },
+          { id: "daily-basics-l5-s10", chinese: "我明天把反馈发给你。", english: "I'll send you my feedback tomorrow." },
+          { id: "daily-basics-l5-s11", chinese: "你想一起吃午饭吗？", english: "Do you want to grab lunch together?" },
+          { id: "daily-basics-l5-s12", chinese: "你这周末打算做什么？", english: "What are you doing this weekend?" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "campus-exam",
+    title: "校园与考试",
+    subtitle: "课堂表达、校园生活、四级句型",
+    description:
+      "课堂互动、校园生活、四六级高频句和写作连接句，用打字把考试表达练成条件反射。",
+    difficulty: "初级",
+    theme: "teal",
+    emoji: "📚",
+    levels: [
+      {
+        id: "campus-exam-l1",
+        title: "课堂互动",
+        difficulty: "初级",
+        sentences: [
+          { id: "campus-exam-l1-s1", chinese: "你能再解释一遍吗？", english: "Could you explain that again, please?" },
+          { id: "campus-exam-l1-s2", chinese: "最后一部分我没听清。", english: "I didn't catch the last part." },
+          { id: "campus-exam-l1-s3", chinese: "有人有问题吗？", english: "Does anyone have a question?" },
+          { id: "campus-exam-l1-s4", chinese: "我们分组讨论一下。", english: "Let's discuss this in small groups." },
+          { id: "campus-exam-l1-s5", chinese: "作业周一截止。", english: "The assignment is due on Monday." },
+          { id: "campus-exam-l1-s6", chinese: "我可以晚点交论文吗？", english: "Can I hand in my paper late?" },
+          { id: "campus-exam-l1-s7", chinese: "我不太确定我理解你的观点。", english: "I'm not sure I follow your point." },
+          { id: "campus-exam-l1-s8", chinese: "这个问题问得好。", english: "That's a really good question." },
+          { id: "campus-exam-l1-s9", chinese: "你能再说一遍吗？", english: "Could you say that one more time?" },
+          { id: "campus-exam-l1-s10", chinese: "我们到底需要交什么？", english: "What exactly do we need to hand in?" },
+          { id: "campus-exam-l1-s11", chinese: "谁想做第一部分？", english: "Who wants to take the first part?" },
+          { id: "campus-exam-l1-s12", chinese: "这个会考吗？", english: "Will this be on the exam?" },
+        ],
+      },
+      {
+        id: "campus-exam-l2",
+        title: "校园生活",
+        difficulty: "初级",
+        sentences: [
+          { id: "campus-exam-l2-s1", chinese: "新图书馆在哪里？", english: "Where is the new library?" },
+          { id: "campus-exam-l2-s2", chinese: "我在考虑加入辩论社。", english: "I'm thinking about joining the debate club." },
+          { id: "campus-exam-l2-s3", chinese: "宿舍十一点关门。", english: "The dormitory closes at eleven." },
+          { id: "campus-exam-l2-s4", chinese: "我们一起去咖啡店学习吧。", english: "Let's study together in the coffee shop." },
+          { id: "campus-exam-l2-s5", chinese: "我今天早上错过了第一班公交。", english: "I missed the first bus this morning." },
+          { id: "campus-exam-l2-s6", chinese: "我的室友很好相处。", english: "My roommate is really easy to get along with." },
+          { id: "campus-exam-l2-s7", chinese: "下周有一场招聘会。", english: "There is a career fair next week." },
+          { id: "campus-exam-l2-s8", chinese: "我需要续借这些书。", english: "I need to renew these books." },
+          { id: "campus-exam-l2-s9", chinese: "我怎么报名参加社团？", english: "How do I sign up for the club?" },
+          { id: "campus-exam-l2-s10", chinese: "这本书我可以借两周吗？", english: "Can I borrow this book for two weeks?" },
+          { id: "campus-exam-l2-s11", chinese: "我宿舍的淋浴坏了。", english: "The shower in my dorm is broken." },
+          { id: "campus-exam-l2-s12", chinese: "你会去校园活动吗？", english: "Are you going to the campus event?" },
+        ],
+      },
+      {
+        id: "campus-exam-l3",
+        title: "四级高频句",
+        difficulty: "中级",
+        sentences: [
+          { id: "campus-exam-l3-s1", chinese: "人们普遍认为熟能生巧。", english: "It is widely believed that practice makes perfect." },
+          { id: "campus-exam-l3-s2", chinese: "阅读帮助我们开阔视野。", english: "Reading helps us broaden our horizons." },
+          { id: "campus-exam-l3-s3", chinese: "我们应该采取行动而不是抱怨。", english: "We should take action instead of complaining." },
+          { id: "campus-exam-l3-s4", chinese: "政府已采取措施减少污染。", english: "The government has taken measures to reduce pollution." },
+          { id: "campus-exam-l3-s5", chinese: "越来越多的人喜欢网购。", english: "More and more people prefer online shopping." },
+          { id: "campus-exam-l3-s6", chinese: "它在我们的日常生活中起着重要作用。", english: "It plays an important role in our daily lives." },
+          { id: "campus-exam-l3-s7", chinese: "毫无疑问，教育改变人生。", english: "There is no doubt that education changes lives." },
+          { id: "campus-exam-l3-s8", chinese: "我们必须在工作和休息之间取得平衡。", english: "We must strike a balance between work and rest." },
+          { id: "campus-exam-l3-s9", chinese: "在线学习者人数增加了。", english: "The number of online learners has increased." },
+          { id: "campus-exam-l3-s10", chinese: "其中一个原因是成本低。", english: "One reason for this is the low cost." },
+          { id: "campus-exam-l3-s11", chinese: "我们应该鼓励学生多阅读。", english: "We should encourage students to read more." },
+          { id: "campus-exam-l3-s12", chinese: "与去年相比，结果更好了。", english: "Compared with last year, the results are better." },
+        ],
+      },
+      {
+        id: "campus-exam-l4",
+        title: "表达观点",
+        difficulty: "中级",
+        sentences: [
+          { id: "campus-exam-l4-s1", chinese: "在我看来，这个计划值得一试。", english: "In my opinion, this plan is worth trying." },
+          { id: "campus-exam-l4-s2", chinese: "我明白你的意思，但我不同意。", english: "I see your point, but I disagree." },
+          { id: "campus-exam-l4-s3", chinese: "一方面，它节省时间。", english: "On the one hand, it saves time." },
+          { id: "campus-exam-l4-s4", chinese: "另一方面，它花费太高。", english: "On the other hand, it costs too much." },
+          { id: "campus-exam-l4-s5", chinese: "这取决于你怎么看。", english: "It depends on how you look at it." },
+          { id: "campus-exam-l4-s6", chinese: "今晚我宁愿待在家里。", english: "I'd rather stay home tonight." },
+          { id: "campus-exam-l4-s7", chinese: "那正是我当时的想法。", english: "That's exactly what I was thinking." },
+          { id: "campus-exam-l4-s8", chinese: "我们求同存异吧。", english: "Let's agree to disagree." },
+          { id: "campus-exam-l4-s9", chinese: "我完全同意你。", english: "I couldn't agree with you more." },
+          { id: "campus-exam-l4-s10", chinese: "虽然我理解你的担忧，但我不同意。", english: "While I understand your concern, I disagree." },
+          { id: "campus-exam-l4-s11", chinese: "以我的经历为例。", english: "Take my experience as an example." },
+          { id: "campus-exam-l4-s12", chinese: "总而言之，双方都有道理。", english: "To sum up, both sides have a point." },
+        ],
+      },
+      {
+        id: "campus-exam-l5",
+        title: "写作连接句",
+        difficulty: "进阶",
+        sentences: [
+          { id: "campus-exam-l5-s1", chinese: "首先，我们需要一个明确的目标。", english: "First of all, we need a clear goal." },
+          { id: "campus-exam-l5-s2", chinese: "此外，成本也合理。", english: "What's more, the cost is reasonable." },
+          { id: "campus-exam-l5-s3", chinese: "然而，并非每个人都同意这个观点。", english: "However, not everyone agrees with this view." },
+          { id: "campus-exam-l5-s4", chinese: "结果，项目被推迟了。", english: "As a result, the project was delayed." },
+          { id: "campus-exam-l5-s5", chinese: "例如，许多学生熬夜学习。", english: "For example, many students study late at night." },
+          { id: "campus-exam-l5-s6", chinese: "总之，努力总会有回报。", english: "In conclusion, hard work always pays off." },
+          { id: "campus-exam-l5-s7", chinese: "与过去相比，生活容易多了。", english: "Compared with the past, life is much easier." },
+          { id: "campus-exam-l5-s8", chinese: "因此，我们应该三思而后行。", english: "Therefore, we should think twice before acting." },
+          { id: "campus-exam-l5-s9", chinese: "虽然这个计划不错，但成本太高。", english: "Although the plan is good, it costs too much." },
+          { id: "campus-exam-l5-s10", chinese: "原因是我们缺少足够的时间。", english: "The reason is that we lack enough time." },
+          { id: "campus-exam-l5-s11", chinese: "此外，结果超出了我们的预期。", english: "Moreover, the results exceeded our expectations." },
+          { id: "campus-exam-l5-s12", chinese: "综合考虑，我们应该继续推进。", english: "All things considered, we should move forward." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "travel-talk",
+    title: "旅行英语",
+    subtitle: "机场、酒店、观光、应急、返程",
+    description:
+      "机场、酒店、观光、求助与返程，5 个旅行场景，让你开口不再只会说 this one。",
+    difficulty: "初级",
+    theme: "violet",
+    emoji: "✈️",
+    levels: [
+      {
+        id: "travel-talk-l1",
+        title: "机场与入境",
+        difficulty: "初级",
+        sentences: [
+          { id: "travel-talk-l1-s1", chinese: "我在哪里办理登机手续？", english: "Where can I check in for my flight?" },
+          { id: "travel-talk-l1-s2", chinese: "这是安检队伍吗？", english: "Is this the line for security?" },
+          { id: "travel-talk-l1-s3", chinese: "我想要靠窗的座位。", english: "I'd like a window seat, please." },
+          { id: "travel-talk-l1-s4", chinese: "飞行需要多长时间？", english: "How long will the flight take?" },
+          { id: "travel-talk-l1-s5", chinese: "我没有需要申报的物品。", english: "I have nothing to declare." },
+          { id: "travel-talk-l1-s6", chinese: "我的行李还没到。", english: "My luggage hasn't arrived yet." },
+          { id: "travel-talk-l1-s7", chinese: "你能帮我找十二号登机口吗？", english: "Could you help me find gate twelve?" },
+          { id: "travel-talk-l1-s8", chinese: "几点开始登机？", english: "What time does boarding start?" },
+          { id: "travel-talk-l1-s9", chinese: "这个包可以托运吗？", english: "Can I check this bag in?" },
+          { id: "travel-talk-l1-s10", chinese: "登机口变了吗？", english: "Has the gate changed?" },
+          { id: "travel-talk-l1-s11", chinese: "我需要在东京转机吗？", english: "Do I need to transfer in Tokyo?" },
+          { id: "travel-talk-l1-s12", chinese: "你此行的目的是什么？", english: "What is the purpose of your visit?" },
+        ],
+      },
+      {
+        id: "travel-talk-l2",
+        title: "酒店入住",
+        difficulty: "初级",
+        sentences: [
+          { id: "travel-talk-l2-s1", chinese: "我用陈这个名字订了房。", english: "I have a reservation under the name Chen." },
+          { id: "travel-talk-l2-s2", chinese: "价格包含早餐吗？", english: "Is breakfast included in the price?" },
+          { id: "travel-talk-l2-s3", chinese: "能给我一间景观房吗？", english: "Could I have a room with a view?" },
+          { id: "travel-talk-l2-s4", chinese: "Wi-Fi 密码是多少？", english: "What is the Wi-Fi password?" },
+          { id: "travel-talk-l2-s5", chinese: "空调坏了。", english: "The air conditioner isn't working." },
+          { id: "travel-talk-l2-s6", chinese: "你能派人来修一下吗？", english: "Could you send someone to fix it?" },
+          { id: "travel-talk-l2-s7", chinese: "我可以晚一点退房吗？", english: "Can I check out a little later?" },
+          { id: "travel-talk-l2-s8", chinese: "你能帮我叫辆出租车吗？", english: "Could you call a taxi for me?" },
+          { id: "travel-talk-l2-s9", chinese: "我可以升级到大一点的房间吗？", english: "Could I upgrade to a larger room?" },
+          { id: "travel-talk-l2-s10", chinese: "早餐几点供应？", english: "What time is breakfast served?" },
+          { id: "travel-talk-l2-s11", chinese: "我房间的 Wi-Fi 很慢。", english: "The Wi-Fi is very slow in my room." },
+          { id: "travel-talk-l2-s12", chinese: "退房后可以帮我寄存行李吗？", english: "Could you keep my bags after checkout?" },
+        ],
+      },
+      {
+        id: "travel-talk-l3",
+        title: "城市观光",
+        difficulty: "中级",
+        sentences: [
+          { id: "travel-talk-l3-s1", chinese: "这里必去的地方有哪些？", english: "What are the must-see places here?" },
+          { id: "travel-talk-l3-s2", chinese: "城市通票多少钱？", english: "How much does the city pass cost?" },
+          { id: "travel-talk-l3-s3", chinese: "博物馆周日开放吗？", english: "Is the museum open on Sundays?" },
+          { id: "travel-talk-l3-s4", chinese: "我们想参加徒步导览。", english: "We'd like to join a walking tour." },
+          { id: "travel-talk-l3-s5", chinese: "这景色真是美极了。", english: "This view is absolutely stunning." },
+          { id: "travel-talk-l3-s6", chinese: "你能帮我们拍张照吗？", english: "Could you take a photo of us?" },
+          { id: "travel-talk-l3-s7", chinese: "哪里可以买到本地电话卡？", english: "Where can I buy a local SIM card?" },
+          { id: "travel-talk-l3-s8", chinese: "去市中心最好的方式是什么？", english: "What's the best way to get downtown?" },
+          { id: "travel-talk-l3-s9", chinese: "哪里可以买游览票？", english: "Where can I buy tickets for the tour?" },
+          { id: "travel-talk-l3-s10", chinese: "这张票包含导游吗？", english: "Does this ticket include a guide?" },
+          { id: "travel-talk-l3-s11", chinese: "这张卡可以坐地铁吗？", english: "Can I use this card on the subway?" },
+          { id: "travel-talk-l3-s12", chinese: "你介意帮我们拍张照吗？", english: "Would you mind taking a picture of us?" },
+        ],
+      },
+      {
+        id: "travel-talk-l4",
+        title: "应急求助",
+        difficulty: "中级",
+        sentences: [
+          { id: "travel-talk-l4-s1", chinese: "我想我把手机落在出租车上了。", english: "I think I left my phone in the taxi." },
+          { id: "travel-talk-l4-s2", chinese: "你能帮我报警吗？", english: "Could you call the police for me?" },
+          { id: "travel-talk-l4-s3", chinese: "我需要马上看医生。", english: "I need to see a doctor right away." },
+          { id: "travel-talk-l4-s4", chinese: "最近的药店在哪里？", english: "Where is the nearest pharmacy?" },
+          { id: "travel-talk-l4-s5", chinese: "我今天下午把护照弄丢了。", english: "I lost my passport this afternoon." },
+          { id: "travel-talk-l4-s6", chinese: "这附近有医院吗？", english: "Is there a hospital near here?" },
+          { id: "travel-talk-l4-s7", chinese: "我的朋友对花生过敏。", english: "My friend is allergic to peanuts." },
+          { id: "travel-talk-l4-s8", chinese: "你能说慢一点吗？", english: "Could you speak a little more slowly?" },
+          { id: "travel-talk-l4-s9", chinese: "有人在公交上偷了我的钱包。", english: "Someone stole my wallet on the bus." },
+          { id: "travel-talk-l4-s10", chinese: "我需要尽快叫救护车。", english: "I need an ambulance as soon as possible." },
+          { id: "travel-talk-l4-s11", chinese: "她对海鲜过敏。", english: "She is allergic to seafood." },
+          { id: "travel-talk-l4-s12", chinese: "我昨天把身份证丢了。", english: "I lost my ID card yesterday." },
+        ],
+      },
+      {
+        id: "travel-talk-l5",
+        title: "告别返程",
+        difficulty: "进阶",
+        sentences: [
+          { id: "travel-talk-l5-s1", chinese: "我在这里度过了美好的时光。", english: "I had a wonderful time here." },
+          { id: "travel-talk-l5-s2", chinese: "谢谢你带我四处看看。", english: "Thank you for showing me around." },
+          { id: "travel-talk-l5-s3", chinese: "希望我们改天还能再见。", english: "I hope we can meet again someday." },
+          { id: "travel-talk-l5-s4", chinese: "明天可以晚点退房吗？", english: "Could I get a late checkout tomorrow?" },
+          { id: "travel-talk-l5-s5", chinese: "我的航班早上七点起飞。", english: "My flight leaves at seven in the morning." },
+          { id: "travel-talk-l5-s6", chinese: "一路平安。", english: "Have a safe trip home." },
+          { id: "travel-talk-l5-s7", chinese: "走之前我们拍张合影吧。", english: "Let's take a group photo before we leave." },
+          { id: "travel-talk-l5-s8", chinese: "我明年一定会再回来。", english: "I'll definitely come back next year." },
+          { id: "travel-talk-l5-s9", chinese: "谢谢你让我的旅行如此特别。", english: "Thank you for making my trip so special." },
+          { id: "travel-talk-l5-s10", chinese: "下次你应该来拜访我。", english: "You should come and visit me next time." },
+          { id: "travel-talk-l5-s11", chinese: "我们一起拍最后一张照吧。", english: "Let's take one last photo together." },
+          { id: "travel-talk-l5-s12", chinese: "我希望很快能再见到你。", english: "I hope to see you again soon." },
+        ],
+      },
+    ],
+  },
+  ...advancedCoursePacks,
+  newConceptPack,
+];

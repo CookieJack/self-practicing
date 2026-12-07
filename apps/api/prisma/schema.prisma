@@ -1,0 +1,49 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  runtime                = "nodejs"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model CoursePack {
+  id          String   @id
+  title       String
+  subtitle    String
+  description String
+  difficulty  String
+  theme       String
+  emoji       String
+  sortOrder   Int
+  levels      Level[]
+  createdAt   DateTime @default(now())
+}
+
+model Level {
+  id        String     @id
+  packId    String
+  pack      CoursePack @relation(fields: [packId], references: [id], onDelete: Cascade)
+  title      String
+  difficulty String   @default("入门")
+  sortOrder  Int
+  sentences  Sentence[]
+
+  @@unique([packId, sortOrder])
+}
+
+model Sentence {
+  id        String @id
+  levelId   String
+  level     Level  @relation(fields: [levelId], references: [id], onDelete: Cascade)
+  chinese   String
+  english   String
+  grammar   Json?
+  sortOrder Int
+
+  @@unique([levelId, sortOrder])
+}
